@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>非遗焕新·当青春接过老手艺</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --red:#a83226;
+    --red-deep:#7c231b;
+    --gold:#c8a24b;
+    --gold-light:#e3c98a;
+    --ink:#2b2420;
+    --paper:#f7f1e6;
+    --paper-2:#fbf7ee;
+    --brown:#6b5d4f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:#e8e0d2;
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  .stage{
+    max-width:480px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 0 40px rgba(0,0,0,.18);
+    position:relative;
+    overflow:hidden;
+  }
+  .progress{
+    position:sticky;top:0;z-index:50;
+    height:4px;background:rgba(168,50,38,.12);
+  }
+  .progress span{
+    display:block;height:100%;width:0;
+    background:linear-gradient(90deg,var(--red),var(--gold));
+    transition:width .15s ease-out;
+  }
+  .topbar{
+    position:sticky;top:4px;z-index:49;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 20px;
+    background:rgba(247,241,230,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(168,50,38,.12);
+  }
+  .topbar .brand{
+    font-family:"Noto Serif SC",serif;font-weight:700;font-size:15px;
+    color:var(--red);letter-spacing:2px;
+  }
+  .topbar .tag{
+    font-size:11px;color:var(--brown);
+    border:1px solid var(--gold);border-radius:20px;padding:2px 10px;
+  }
+  .cover{
+    position:relative;height:100vh;min-height:600px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    overflow:hidden;
+  }
+  .cover img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  }
+  .cover::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(43,36,32,.15) 0%,rgba(43,36,32,.05) 40%,rgba(43,36,32,.85) 100%);
+  }
+  .cover-inner{position:relative;z-index:2;padding:0 28px 56px;color:#fff;}
+  .cover .kicker{
+    display:inline-block;font-size:12px;letter-spacing:4px;
+    border:1px solid var(--gold-light);border-radius:2px;
+    padding:4px 12px;margin-bottom:18px;color:var(--gold-light);
+  }
+  .cover h1{
+    font-family:"Noto Serif SC",serif;font-weight:900;
+    font-size:40px;line-height:1.3;letter-spacing:2px;
+    text-shadow:0 4px 18px rgba(0,0,0,.4);
+  }
+  .cover .sub{
+    margin-top:14px;font-size:15px;font-weight:300;
+    color:rgba(255,255,255,.88);letter-spacing:1px;
+  }
+  .cover .seal{
+    position:absolute;top:26px;right:26px;z-index:3;
+    width:54px;height:54px;border-radius:6px;
+    background:var(--red);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Serif SC",serif;font-weight:700;font-size:13px;
+    line-height:1.2;text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+  }
+  .scroll-hint{
+    position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+    z-index:3;color:rgba(255,255,255,.85);font-size:11px;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    letter-spacing:2px;
+  }
+  .scroll-hint .mouse{
+    width:20px;height:32px;border:1.5px solid rgba(255,255,255,.8);
+    border-radius:12px;position:relative;
+  }
+  .scroll-hint .mouse::after{
+    content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);
+    width:3px;height:7px;border-radius:2px;background:#fff;
+    animation:wheel 1.6s infinite;
+  }
+  @keyframes wheel{0%{opacity:1;top:6px;}100%{opacity:0;top:16px;}}
+
+  section{padding:48px 26px;}
+  .sec-head{margin-bottom:26px;}
+  .sec-head .no{
+    font-family:"Noto Serif SC",serif;font-size:13px;color:var(--gold);
+    letter-spacing:3px;font-weight:700;
+  }
+  .sec-head h2{
+    font-family:"Noto Serif SC",serif;font-weight:900;
+    font-size:27px;color:var(--red-deep);margin-top:6px;letter-spacing:1px;
+  }
+  .sec-head .rule{width:44px;height:3px;background:var(--gold);margin-top:12px;border-radius:2px;}
+  p.body{font-size:15.5px;color:#3d352d;margin-bottom:14px;text-align:justify;}
+  p.body .em{color:var(--red);font-weight:700;}
+
+  .lead{background:var(--paper-2);}
+  .lead .quote{
+    border-left:3px solid var(--red);padding:6px 0 6px 18px;
+    font-family:"Noto Serif SC",serif;font-size:16px;color:var(--brown);
+    font-style:italic;
+  }
+
+  .data{background:linear-gradient(160deg,var(--red-deep),var(--red));color:#fff;}
+  .data .sec-head h2{color:#fff;}
+  .data .sec-head .no{color:var(--gold-light);}
+  .data-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .data-card{
+    background:rgba(255,255,255,.08);border:1px solid rgba(227,201,138,.35);
+    border-radius:10px;padding:20px 14px;text-align:center;
+  }
+  .data-card .num{
+    font-family:"Noto Serif SC",serif;font-weight:900;font-size:30px;
+    color:var(--gold-light);line-height:1.1;
+  }
+  .data-card .unit{font-size:13px;color:var(--gold-light);font-weight:700;}
+  .data-card .label{margin-top:8px;font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.5;}
+  .data-card.full{grid-column:1 / -1;}
+  .data-note{margin-top:16px;font-size:11.5px;color:rgba(255,255,255,.65);text-align:center;}
+
+  .story{background:var(--paper-2);}
+  .story-card{
+    background:#fff;border-radius:12px;overflow:hidden;
+    box-shadow:0 8px 26px rgba(124,35,27,.08);
+    margin-bottom:26px;border:1px solid rgba(200,162,75,.25);
+  }
+  .story-card img{width:100%;display:block;height:210px;object-fit:cover;}
+  .story-card .txt{padding:20px 20px 22px;}
+  .story-card .name{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  }
+  .story-card .name h3{
+    font-family:"Noto Serif SC",serif;font-size:20px;color:var(--red-deep);font-weight:900;
+  }
+  .story-card .name .craft{
+    font-size:11.5px;background:var(--paper);color:var(--red);
+    border:1px solid var(--gold);border-radius:20px;padding:2px 10px;
+  }
+  .story-card .line{
+    margin:12px 0;font-family:"Noto Serif SC",serif;font-size:14px;
+    color:var(--brown);background:var(--paper-2);
+    border-radius:8px;padding:12px 14px;line-height:1.7;
+  }
+  .story-card p{font-size:14px;color:#4a4038;text-align:justify;}
+  .story-card p .em{color:var(--red);font-weight:700;}
+
+  .why{background:var(--paper);}
+  .why-list{display:flex;flex-direction:column;gap:14px;}
+  .why-item{
+    display:flex;gap:14px;align-items:flex-start;
+    background:var(--paper-2);border-radius:10px;padding:16px;
+    border:1px solid rgba(200,162,75,.3);
+  }
+  .why-item .ico{
+    flex:0 0 40px;height:40px;border-radius:50%;
+    background:var(--red);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Serif SC",serif;font-weight:900;font-size:17px;
+  }
+  .why-item h4{font-size:15px;color:var(--red-deep);margin-bottom:4px;}
+  .why-item span{font-size:13.5px;color:#4a4038;}
+
+  .ending{padding:0;position:relative;}
+  .ending img{width:100%;display:block;height:300px;object-fit:cover;}
+  .ending .e-inner{
+    background:linear-gradient(160deg,var(--red-deep),var(--red));
+    color:#fff;padding:40px 28px 44px;text-align:center;
+  }
+  .ending h2{
+    font-family:"Noto Serif SC",serif;font-size:26px;font-weight:900;
+    letter-spacing:2px;margin-bottom:14px;
+  }
+  .ending p{font-size:14px;color:rgba(255,255,255,.88);margin-bottom:8px;}
+  .divider{
+    display:flex;align-items:center;gap:10px;justify-content:center;
+    margin:22px 0;color:var(--gold-light);
+  }
+  .divider::before,.divider::after{content:"";height:1px;width:50px;background:var(--gold-light);opacity:.6;}
+  .meta{font-size:12px;color:rgba(255,255,255,.7);line-height:2;}
+  .sources{
+    margin-top:18px;font-size:11px;color:rgba(255,255,255,.5);
+    text-align:left;line-height:1.8;border-top:1px solid rgba(227,201,138,.25);padding-top:16px;
+  }
+  .back-top{
+    position:absolute;bottom:18px;right:18px;z-index:20;
+    width:42px;height:42px;border-radius:50%;
+    background:var(--gold);color:#fff;border:none;
+    font-size:18px;cursor:pointer;opacity:0;pointer-events:none;
+    transition:opacity .3s;box-shadow:0 4px 14px rgba(0,0,0,.3);
+  }
+  .back-top.show{opacity:1;pointer-events:auto;}
+
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media (max-width:360px){
+    .cover h1{font-size:33px;}
+    section{padding:40px 20px;}
+    .data-card .num{font-size:25px;}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="progress"><span id="progressBar"></span></div>
+  <div class="topbar">
+    <span class="brand">非遗观察</span>
+    <span class="tag">H5 新闻专题</span>
+  </div>
+
+  <header class="cover">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XJ2lbxRC2o8NM2xG5f0cXE3Ynpb" alt="非遗青年传承主视觉">
+    <div class="seal">文化<br>传承</div>
+    <div class="cover-inner">
+      <span class="kicker">中华优秀传统文化 · 创造性转化</span>
+      <h1>非遗焕新<br>当青春接过老手艺</h1>
+      <div class="sub">一群年轻人，让千年技艺活在当下、火在云端</div>
+    </div>
+    <div class="scroll-hint">
+      <div class="mouse"></div>
+      <span>上滑阅读</span>
+    </div>
+  </header>
+
+  <section class="lead reveal">
+    <div class="sec-head">
+      <div class="no">PROLOGUE · 导语</div>
+      <h2>老手艺，正被年轻人重新点亮</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="body">会唱歌的泥咕咕、做成猫爪手镯的苗银、融入街舞的民族舞步、用皮影演绎的《哪吒》……曾经被贴上“古老”“小众”标签的非物质文化遗产，如今正在被这届年轻人<span class="em">“玩”出新花样</span>。</p>
+    <p class="body">他们中有人辞去工作深入乡野记录技艺，有人回到工坊接过祖辈的衣钵，也有人用一条短视频让沉寂百年的手艺收获百万点赞。青春力量与千年技艺的相遇，正在书写一个关于传承与创新的中国故事。</p>
+    <div class="quote">“求木之长者，必固其根本；欲流之远者，必浚其泉源。”让收藏在博物馆里的文物、陈列在广阔大地上的遗产、书写在古籍里的文字都活起来。</div>
+  </section>
+
+  <section class="data reveal">
+    <div class="sec-head">
+      <div class="no">DATA · 数说</div>
+      <h2>一组数字，看见非遗的青春流量</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="data-grid">
+      <div class="data-card full">
+        <div><span class="num" data-target="7499" data-dec="0">0</span><span class="unit"> 亿次</span></div>
+        <div class="label">2025 年国家级非遗相关视频播放量</div>
+      </div>
+      <div class="data-card">
+        <div><span class="num" data-target="2" data-dec="0">0</span><span class="unit"> 亿+条</span></div>
+        <div class="label">全年新增国家级非遗相关视频</div>
+      </div>
+      <div class="data-card">
+        <div><span class="num" data-target="6.5" data-dec="1">0</span><span class="unit"> 万场</span></div>
+        <div class="label">日均非遗直播场次</div>
+      </div>
+      <div class="data-card">
+        <div><span class="num" data-target="247" data-dec="0">0</span><span class="unit"> 人</span></div>
+        <div class="label">认证传承人中 30 岁以下人数，同比增长 24%</div>
+      </div>
+      <div class="data-card">
+        <div><span class="num" data-target="95" data-dec="0">0</span><span class="unit"> %</span></div>
+        <div class="label">发布非遗视频的 00 后人数同比增幅</div>
+      </div>
+      <div class="data-card full">
+        <div><span class="num" data-target="65" data-dec="0">0</span><span class="unit"> 亿单</span></div>
+        <div class="label">非遗商品年销量，带动线下商家数增长 187%</div>
+      </div>
+    </div>
+    <div class="data-note">数据来源：《2025 抖音非遗数据报告》、央视网相关报道</div>
+  </section>
+
+  <section class="story">
+    <div class="sec-head reveal">
+      <div class="no">STORY · 人物</div>
+      <h2>他们，站在传承的 C 位</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="story-card reveal">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FYCcbEdTDoKmx0x5dTBcMyCSn6f" alt="青年面塑传承人">
+      <div class="txt">
+        <div class="name"><h3>郎佳子彧</h3><span class="craft">国家级非遗 · 面人郎第三代</span></div>
+        <div class="line">“如果能让 100 个人知道它，10 个人喜欢它，其中一个人擅长它，这份技艺就有希望流传下去。”</div>
+        <p>这位“95 后”是北京大学的研究生，也是国家级非遗“面人郎”的第三代传人。他把<span class="em">3D 打印、快节奏短视频</span>与传统面塑结合，用老手艺捏制新题材，让小小的面团走进更多年轻人的视野。</p>
+      </div>
+    </div>
+
+    <div class="story-card reveal">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ExZubcsSloCC5MxvIfnczOOSnhb" alt="打铁花">
+      <div class="txt">
+        <div class="name"><h3>江寻千（九月）</h3><span class="craft">确山铁花 · 千年首位女弟子</span></div>
+        <div class="line">“非遗作品的最终呈现一定要足够完美和还原，才能打动人心。”</div>
+        <p>这位“95 后”湖南女孩拥有 2300 多万粉丝。她成为河南确山铁花千年传承史上<span class="em">首位女弟子</span>，徒手操控 1600℃ 的铁水，金花在夜空绽放，相关视频播放量超 3 亿次，800 万网友点赞“这才是中国人的浪漫”。冰雕、糖画、通草花，她让数十项非遗走进千万网友视野。</p>
+      </div>
+    </div>
+
+    <div class="story-card reveal">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Gc4Nb8ieEo843AxL6Zac7J7VnPe" alt="皮影新演">
+      <div class="txt">
+        <div class="name"><h3>“00 后”皮影新生代</h3><span class="craft">汪氏皮影 · 古老幕布新潮戏</span></div>
+        <div class="line">一块幕布、一盏灯，光影之间是百年技艺，也是当下青春。</div>
+        <p>出身皮影世家的“00 后”传承人，结合流行趋势，用皮影戏创新演绎<span class="em">迈克尔·杰克逊和《哪吒》</span>，让传统皮影在短视频平台收获大量年轻粉丝，打破了“非遗=古老”的刻板印象。</p>
+      </div>
+    </div>
+
+    <div class="story-card reveal">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UUkubsOOAoK37nxv5pvcYqKcnzc" alt="簪花围">
+      <div class="txt">
+        <div class="name"><h3>簪花女孩</h3><span class="craft">把非遗过成日常</span></div>
+        <div class="line">从泉州蟳埔村的渔村，到全国年轻人的朋友圈，一朵簪花绽放成时代风尚。</div>
+        <p>穿汉服、戴簪花、体验扎染竹编，非遗正从“被动观赏”转向“主动参与”。生活服务平台数据显示，<span class="em">近 40% 的非遗相关搜索来自“00 后”</span>，Z 世代已成为非遗消费的主力军。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="why reveal">
+    <div class="sec-head">
+      <div class="no">INSIGHT · 观察</div>
+      <h2>年轻人为什么爱上非遗？</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="ico">一</div>
+        <div><h4>创新表达，让传统“潮”起来</h4><span>短视频、直播、跨界设计成为新载体，古老技艺以年轻人熟悉的语言重新讲述，审美与叙事全面焕新。</span></div>
+      </div>
+      <div class="why-item">
+        <div class="ico">二</div>
+        <div><h4>文化认同，让根脉“扎”下去</h4><span>深入血脉的文化基因被唤醒，年轻一代在非遗中找到文化自信与情感归属，从“看见”走向“热爱”。</span></div>
+      </div>
+      <div class="why-item">
+        <div class="ico">三</div>
+        <div><h4>产业赋能，让手艺“活”起来</h4><span>流量带动销量与就业，“所见即所得、所感即所买”的新业态，让传承人靠手艺也能体面生活、安心坚守。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ending reveal">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YdY6bvFmOo52woxteZLcC5vonke" alt="青年传承人群像">
+    <div class="e-inner">
+      <h2>薪火相传，青春作答</h2>
+      <p>传承不是守旧，而是让古老的技艺在新时代继续生长。</p>
+      <p>当越来越多的青春身影接过老手艺，中华文化的长河便永远奔涌向前。</p>
+      <div class="divider">❖</div>
+      <div class="meta">
+        策划 / 编辑：非遗观察编辑部<br>
+        制作：H5 新闻专题组
+      </div>
+      <div class="sources">
+        资料来源：人民日报、央视网、环球网、新湖南、《2025 抖音非遗数据报告》等公开报道。文中人物事迹均据公开报道整理，配图为创意插画。
+      </div>
+    </div>
+    <button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+  </footer>
+</div>
+
+<script>
+  const bar = document.getElementById('progressBar');
+  const backTop = document.getElementById('backTop');
+  function onScroll(){
+    const h = document.documentElement;
+    const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    bar.style.width = (scrolled * 100) + '%';
+    if(h.scrollTop > 600){ backTop.classList.add('show'); }
+    else{ backTop.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  backTop.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        if(e.target.classList.contains('data')){ runCounters(); }
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  let counted = false;
+  function runCounters(){
+    if(counted) return; counted = true;
+    document.querySelectorAll('.num').forEach(el=>{
+      const target = parseFloat(el.dataset.target);
+      const dec = parseInt(el.dataset.dec,10);
+      const dur = 1400; const start = performance.now();
+      function tick(now){
+        const p = Math.min((now-start)/dur,1);
+        const ease = 1 - Math.pow(1-p,3);
+        const val = target * ease;
+        el.textContent = dec ? val.toFixed(dec) : Math.round(val).toLocaleString();
+        if(p<1) requestAnimationFrame(tick);
+        else el.textContent = dec ? target.toFixed(dec) : target.toLocaleString();
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+</script>
+</body>
+</html>
